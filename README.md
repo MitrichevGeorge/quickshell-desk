@@ -49,3 +49,13 @@ Desk keeps occupied shortcuts and refuses to replace an unmanaged `quickshell/de
 </p>
 
 Screenshots use sample networks, events and measurements.
+
+## Disclaimer
+
+QuickShell Desk is distributed under the [MIT License](LICENSE). The software, installer, scripts and configuration files are provided **“AS IS”**, without express or implied warranties of any kind, including merchantability, fitness for a particular purpose and non-infringement. Compatibility with your hardware, distribution or desktop configuration is not guaranteed.
+
+**Use Desk at your own risk.** The installer can edit your Hyprland configuration and, if you opt in, install system packages. The widgets can change network, proxy and power settings. Back up your configuration, run `./install --check` and review the proposed changes before applying them. Automatic rollback covers Desk files and the managed Hyprland configuration. It does not undo package transactions or changes made through the widgets.
+
+To the fullest extent permitted by applicable law, the authors, contributors and copyright holders disclaim liability for claims, losses or damages arising from installing, using, modifying or removing Desk, or from being unable to use it. This includes direct, indirect, incidental, special and consequential damages such as data loss, configuration damage, downtime or loss of connectivity, even if they were advised of the risk.
+
+This notice does not limit any rights or remedies that cannot be waived under applicable law.
