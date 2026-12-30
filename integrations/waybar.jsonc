@@ -1,0 +1,26 @@
+{
+  "custom/desk": {
+    "format": "󰒓",
+    "tooltip-format": "System · Controls",
+    "on-click": "qs -p \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/desk\" ipc call desk toggle menu",
+    "on-click-right": "qs -p \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/desk\" ipc call desk openPanel display"
+  },
+  "custom/desk-calendar": {
+    "exec": "date '+%H:%M'",
+    "interval": 1,
+    "tooltip-format": "Calendar",
+    "on-click": "qs -p \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/desk\" ipc call desk toggle calendar"
+  },
+  "custom/desk-network": {
+    "format": "󰖩",
+    "tooltip-format": "Wi-Fi · Bluetooth",
+    "on-click": "qs -p \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/desk\" ipc call desk toggle wifi",
+    "on-click-right": "qs -p \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/desk\" ipc call desk toggle bluetooth"
+  },
+  "custom/desk-tests": {
+    "format": "󰓅",
+    "tooltip-format": "Availability · Speed test",
+    "on-click": "qs -p \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/desk\" ipc call desk toggle netcheck",
+    "on-click-right": "qs -p \"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/desk\" ipc call desk toggle speedtest"
+  }
+}

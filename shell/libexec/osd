@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+export LC_ALL=C.UTF-8
+kind=${1:-}
+op=${2:-get}
+muted=false
+case "$op" in
+    up|down|mute|get) ;;
+    ''|*[!0-9]*) exit 2 ;;
+    *) [ "$op" -le 100 ] || exit 2 ;;
+esac
+case "$kind" in
+    volume|mic)
+        node=@DEFAULT_AUDIO_SINK@
+        if [ "$kind" = mic ]; then node=@DEFAULT_AUDIO_SOURCE@; fi
+        case "$op" in
+            up) wpctl set-volume -l 1 "$node" 5%+ ;;
+            down) wpctl set-volume "$node" 5%- ;;
+            mute) wpctl set-mute "$node" toggle ;;
+            get) ;;
+            *) wpctl set-volume "$node" "$op%" ;;
+        esac
+        state=$(wpctl get-volume "$node")
+        case "$state" in *MUTED*) muted=true ;; esac
+        level=$(printf '%s\n' "$state" | awk '{printf "%.0f",100*$2}')
+        ;;
+    brightness)
+        case "$op" in
+            up) change=+5% ;;
+            down) change=5%- ;;
+            mute) exit 2 ;;
+            get) change='' ;;
+            *) change="$op%" ;;
+        esac
+        for base in /sys/class/backlight/*; do break; done
+        [ -r "$base/max_brightness" ] || exit 1
+        max=$(cat "$base/max_brightness")
+        if [ -n "$change" ]; then
+            brightnessctl -d "${base##*/}" -q --min-value="$(((max + 99) / 100))" set "$change"
+        fi
+        value=$(cat "$base/brightness")
+        level=$(((value * 100 + max / 2) / max))
+        ;;
+    *) exit 2 ;;
+esac
+# The slider reads its own result directly. Hotkeys still notify the OSD.
+if [ "${3:-}" = "--readback" ]; then
+    printf '%s %s\n' "$level" "$muted"
+    exit 0
+fi
+shell_dir=$(CDPATH="" cd -- "$(dirname -- "$0")/.." && pwd)
+qs=$(command -v qs || command -v quickshell)
+exec "$qs" -p "$shell_dir" ipc call desk osdUpdate "$kind" "$level" "$muted"
